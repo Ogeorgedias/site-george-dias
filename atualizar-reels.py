@@ -33,6 +33,7 @@ CONTAS = {
     "ses.mt": "Secretaria de Saúde MT",
     "energisa": "Energisa",
     "denzacuiaba": "Denza Cuiabá",
+    "sagajaguarlandrovermt": "Saga Jaguar Land Rover",
     "tintasmaxviniloficial": "Tintas Maxvinil",
     "team_tucare": "Team Tucaré",
     "murilogroth_": "Murilo Groth",
