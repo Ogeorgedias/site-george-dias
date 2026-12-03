@@ -9,6 +9,7 @@ A pasta docs/ é o que o GitHub Pages publica.
 Páginas de serviço (13/11/2026): o texto de cada uma fica em servicos.json e o modelo em servico.html;
 saem em docs/<slug>/, com o estilo, o topo e o rodapé da pagina.html, os vídeos da grade de Trabalhos e o sitemap.
 """
+import hashlib
 import html
 import json
 import re
@@ -70,7 +71,9 @@ def grade_clientes():
                     if (PASTA / "assets" / "clientes" / f"{slug(nome)}.{ext}").exists()), None)
         if arq:
             w, h = tamanho(arq)
-            miolo = f'<img src="assets/clientes/{arq.name}" alt="{html.escape(nome)}" width="{w}" height="{h}" loading="lazy">'
+            # ?v= muda quando o arquivo muda: o navegador não mostra um logo antigo guardado (Saga, 03/12/2026)
+            versao = hashlib.md5(arq.read_bytes()).hexdigest()[:8]
+            miolo = f'<img src="assets/clientes/{arq.name}?v={versao}" alt="{html.escape(nome)}" width="{w}" height="{h}" loading="lazy">'
         else:
             miolo = f"<span>{html.escape(nome)}</span>"
         itens.append(f'      <div class="logo"{fundo}>{miolo}</div>')
