@@ -270,6 +270,10 @@ def main():
     shutil.copy(PASTA / "assets" / "icone" / "favicon.ico", saida / "favicon.ico")
     (saida / "robots.txt").write_text(
         f"User-agent: *\nAllow: /\n\nSitemap: https://{DOMINIO}/sitemap.xml\n", encoding="utf-8")
+    # Galerias de fotos dos clientes (22/12/2026), já criptografadas por ../galeria-fotos/gerar-galeria.py.
+    # Só abrem com o link inteiro. Ficam fora do menu e do sitemap.
+    if (PASTA / "galerias").is_dir():
+        shutil.copytree(PASTA / "galerias", saida / "fotos", ignore=shutil.ignore_patterns(".DS_Store"))
     modelo = (PASTA / "servico.html").read_text(encoding="utf-8")
     for sv in servicos:
         (saida / sv["slug"]).mkdir()
